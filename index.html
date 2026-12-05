@@ -11,7 +11,28 @@
 :root{--cream:#f8f2e8;--paper:#fffaf2;--ink:#35251f;--muted:#79675b;--gold:#aa854b;--line:#dfcba7;--maroon:#672d39}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.65}
 .hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#fffdf8 0,#f8f2e8 55%,#efe3d0 100%)}
-.hero:before,.hero:after{content:"";position:absolute;width:min(76vw,650px);height:min(76vw,650px);border:1px solid #c6a56f55;border-radius:50%;pointer-events:none}.hero:after{width:min(65vw,550px);height:min(65vw,550px);border-style:dashed;opacity:.65}
+.hero:before,.hero:after{content:"";position:absolute;width:min(76vw,650px);height:min(76vw,650px);border:1px solid #c6a56f55;border-radius:50%;pointer-events:none;animation:orbit 42s linear infinite}.hero:after{width:min(65vw,550px);height:min(65vw,550px);border-style:dashed;opacity:.65;animation-direction:reverse;animation-duration:55s}
+.hero>div{position:relative;z-index:2;animation:heroEnter 1.15s cubic-bezier(.2,.75,.25,1) both}
+.ornament{animation:ornamentFloat 4s ease-in-out infinite}
+h1{ text-shadow:0 8px 28px #672d3910}
+.btn{transition:background .35s,color .35s,transform .35s,box-shadow .35s;position:relative;overflow:hidden}
+.btn:hover{background:var(--maroon);color:#fffaf2;transform:translateY(-4px);box-shadow:0 12px 28px #672d3925}
+.panel{box-shadow:0 14px 45px #6b4c2810;transition:transform .4s,box-shadow .4s}
+.panel:hover{transform:translateY(-6px);box-shadow:0 22px 55px #6b4c2820}
+.gallery div{position:relative;overflow:hidden;transition:transform .5s,box-shadow .5s}
+.gallery div:before{content:"✦";font-size:30px;color:#b28c56;position:absolute;opacity:.65;transition:transform .6s}
+.gallery div:hover{transform:translateY(-8px) scale(1.025);box-shadow:0 16px 34px #6b4c2820}
+.gallery div:hover:before{transform:rotate(90deg) scale(1.35)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.countdown strong{transition:transform .25s,color .25s}
+.countdown strong.tick{transform:translateY(-3px);color:var(--gold)}
+.sparkle{position:fixed;top:-35px;left:var(--x);z-index:5;pointer-events:none;color:#b18a53;opacity:0;animation:petalFall var(--dur) linear var(--delay) infinite;font-size:var(--size)}
+@keyframes heroEnter{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes ornamentFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes petalFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}10%{opacity:.55}90%{opacity:.35}100%{transform:translate3d(70px,110vh,0) rotate(500deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 .ornament{color:var(--gold);font-size:25px;letter-spacing:.6em;margin-bottom:18px}.eyebrow{text-transform:uppercase;letter-spacing:.28em;font-size:10px;color:var(--gold);font-weight:600}
 h1{font:400 clamp(62px,12vw,116px)/.95 'Great Vibes',cursive;color:var(--maroon);margin:28px 0 10px}.amp{font:400 34px 'Cormorant Garamond',serif;color:var(--gold);margin:5px}
 .date{font:500 clamp(20px,4vw,28px) 'Cormorant Garamond',serif;letter-spacing:.18em;margin:26px 0 6px}.placehold{font-size:12px;color:var(--muted);letter-spacing:.08em}
@@ -33,18 +54,29 @@ footer{text-align:center;padding:42px 20px 60px;background:#eee3d3;color:var(--m
 <a class="btn" href="#celebration">Explore the celebration</a></div>
 </header>
 <main>
-<section class="section" id="celebration"><div class="eyebrow">A new beginning</div><h2>With the blessings of our elders</h2><div class="rule"></div>
+<section class="section reveal" id="celebration"><div class="eyebrow">A new beginning</div><h2>With the blessings of our elders</h2><div class="rule"></div>
 <p class="intro">Two families, two hearts and one beautiful beginning. We would be honoured to have you with us as we celebrate this special day with love, laughter and cherished traditions.</p>
 <div class="countdown" aria-label="Countdown to wedding"><div><strong id="days">—</strong><span>Days</span></div><div><strong id="hours">—</strong><span>Hours</span></div><div><strong id="minutes">—</strong><span>Minutes</span></div><div><strong id="seconds">—</strong><span>Seconds</span></div></div>
 </section>
-<section class="section"><div class="eyebrow">The wedding day</div><h2>Save the date</h2><div class="panel"><h3>Friday · 17 May 2027</h3><p>Wedding ceremony</p><p>Muhurtham · 9:00 AM</p><a class="btn" href="https://maps.app.goo.gl/i2rK8kv9A5CVRPAt7" target="_blank" rel="noopener">Get directions</a></div></section>
-<section class="section"><div class="eyebrow">Memories in the making</div><h2>A little glimpse of us</h2><p class="intro">Our favourite moments will find their place here.</p><div class="gallery"><div>Photo to be added</div><div>Photo to be added</div><div>Photo to be added</div></div></section>
-<section class="section"><div class="eyebrow">With warm regards</div><h2>We look forward to celebrating with you</h2><p class="intro">Your presence and blessings will make our day even more meaningful.</p></section>
+<section class="section reveal"><div class="eyebrow">The wedding day</div><h2>Save the date</h2><div class="panel"><h3>Monday · 17 May 2027</h3><p>Wedding ceremony</p><p>Muhurtham · 9:00 AM</p><a class="btn" href="https://maps.app.goo.gl/i2rK8kv9A5CVRPAt7" target="_blank" rel="noopener">Get directions</a></div></section>
+<section class="section reveal"><div class="eyebrow">Memories in the making</div><h2>A little glimpse of us</h2><p class="intro">Our favourite moments will find their place here.</p><div class="gallery"><div>Photo to be added</div><div>Photo to be added</div><div>Photo to be added</div></div></section>
+<section class="section reveal"><div class="eyebrow">With warm regards</div><h2>We look forward to celebrating with you</h2><p class="intro">Your presence and blessings will make our day even more meaningful.</p></section>
 </main>
 <footer>With love, Shrinidhi & Priyadarshini<br><span style="font:10px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase">17 May 2027</span></footer>
 <script>
 const target=new Date('2027-05-17T09:00:00+05:30').getTime();
 function update(){let n=Math.max(0,target-Date.now()),d=Math.floor(n/86400000);n%=86400000;const h=Math.floor(n/3600000);n%=3600000;const m=Math.floor(n/60000);const s=Math.floor(n%60000/1000);document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0')}
 update();setInterval(update,1000);
+// Reveal sections gently as they enter the viewport.
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+// A light shower of floating jasmine-petal-like motifs.
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const symbols=['✦','✧','❀','·'];
+ for(let i=0;i<18;i++){const p=document.createElement('span');p.className='sparkle';p.textContent=symbols[i%symbols.length];p.style.setProperty('--x',(Math.random()*100)+'vw');p.style.setProperty('--dur',(14+Math.random()*18)+'s');p.style.setProperty('--delay',(-Math.random()*28)+'s');p.style.setProperty('--size',(10+Math.random()*13)+'px');document.body.appendChild(p)}
+}
+// Subtle tick on the changing seconds.
+const seconds=document.getElementById('seconds');
+setInterval(()=>{seconds.classList.add('tick');setTimeout(()=>seconds.classList.remove('tick'),180)},1000);
 </script>
 </body></html>
